@@ -24,6 +24,8 @@
 ## 스크린샷
 
 <img width="760" height="585" alt="wagecalulator" src="https://github.com/user-attachments/assets/d656a49e-e630-4224-9ad8-3909d992efe9" />
+
+
 ## 실행 방법
 
 Python 3.8 이상이 필요합니다. 외부 라이브러리는 사용하지 않습니다 (표준 라이브러리 `tkinter`, `csv`, `datetime`만 사용).
