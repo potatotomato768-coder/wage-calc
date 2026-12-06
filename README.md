@@ -23,8 +23,7 @@
 
 ## 스크린샷
 
-![screenshot](wagecalculator.png)
-
+![screenshot](https://github.com/potatotomato768-coder/wage-calc/blob/main/wagecalculator.png?raw=true)
 ## 실행 방법
 
 Python 3.8 이상이 필요합니다. 외부 라이브러리는 사용하지 않습니다 (표준 라이브러리 `tkinter`, `csv`, `datetime`만 사용).
