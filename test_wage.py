@@ -25,6 +25,22 @@ class WageTest(unittest.TestCase):
         shifts = [{"date": "2026-12-01", "start": "09:00", "end": "19:00", "break": 0}]
         self.assertEqual(wage.weekly_allowance(shifts, 10000), 0)
 
+    def test_overtime(self):
+        r = wage.calc_shift({"start": "09:00", "end": "19:00", "break": 0}, 10000, False, True)
+        self.assertEqual(r["overtime_hours"], 2)
+        self.assertEqual(r["pay"], 110000)
+
+    def test_weekly_breakdown(self):
+        shifts = [{"date": f"2026-12-0{d}", "start": "09:00", "end": "13:00", "break": 0} for d in range(1, 6)]
+        weeks = wage.weekly_breakdown(shifts, 10000)
+        self.assertEqual(len(weeks), 1)
+        self.assertEqual(weeks[0]["pay"], 240000)
+
+    def test_filter_month(self):
+        shifts = [{"date": "2026-11-30"}, {"date": "2026-12-01"}]
+        self.assertEqual(len(wage.filter_month(shifts, "2026-12")), 1)
+        self.assertEqual(wage.months(shifts), ["2026-11", "2026-12"])
+
 
 if __name__ == "__main__":
     unittest.main()
