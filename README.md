@@ -23,7 +23,7 @@
 
 ## 스크린샷
 
-![screenshot](screenshot.png)
+![screenshot](wagecalculator.png)
 
 ## 실행 방법
 
